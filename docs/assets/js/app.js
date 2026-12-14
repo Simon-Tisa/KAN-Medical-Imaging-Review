@@ -65,9 +65,6 @@
       mat2Sub: "Where did researchers place KAN in their models?",
       paraHeading: "Four ways to integrate KAN",
       paraSub: "Select an architecture to explore the corresponding studies.",
-      expHeading: "Study explorer",
-      expSub: "Choose a collection, then narrow it by keyword or filters. Export the matching records as CSV or JSON.",
-      searchPlaceholder: "Search by study ID, model, dataset, modality or DOI…",
       paperFigsHeading: "Paper Architecture & Framework Figures (Figs. 4 & 7)",
       paperFigsSub: "High-resolution schematic diagrams rendered directly from our original vector manuscript figures",
       prismaHeading: "Reproducible Retrospective Evidence Reconstruction (PRISMA Audit Trail)",
@@ -146,9 +143,6 @@
       mat2Sub: "研究者将 KAN 用到了模型的哪些位置？",
       paraHeading: "四种 KAN 集成方式",
       paraSub: "选择一种结构，查看对应的研究。",
-      expHeading: "研究文献库",
-      expSub: "选择一个专题后，可按关键词和其他条件继续筛选。匹配结果可导出为 CSV 或 JSON。",
-      searchPlaceholder: "搜索文献编号、模型、数据集、模态或 DOI…",
       paperFigsHeading: "论文原始矢量架构图全景（原文 Fig. 4 & Fig. 7）",
       paperFigsSub: "由手稿原始矢量 PDF 直出的高分辨率方法学总览图与流水线模块嵌入位置示意图",
       prismaHeading: "可复现回顾性证据重构流程（PRISMA 全链路审计台账）",
@@ -248,11 +242,11 @@
   }
 
   /* -------------------- Tab & Theme & Language -------------------- */
-  function switchTab(tabId) {
+  function switchTab(tabId, updateHash = true) {
     if (!["overview", "explorer", "sandbox", "advisor"].includes(tabId)) return;
     state.activeTab = tabId;
     document.querySelector(".hero").hidden = tabId !== "overview";
-    if (location.protocol !== "file:" && location.hash !== "#" + tabId) {
+    if (updateHash && location.protocol !== "file:" && location.hash !== "#" + tabId) {
       history.replaceState(null, "", "#" + tabId);
     }
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -776,9 +770,13 @@
     });
   }
 
+  // Alternate names in Wang et al. (2025), kept separate from the published S1 data.
+  const searchAliases = { STUDY001: "CEST-LKAN CEST-KAN" };
+  const searchKey = (value) => value.toLowerCase().replace(/[‐‑‒–—−]/g, "-");
+
   function getFilteredStudies() {
     const f = state.filters;
-    const q = f.q.trim().toLowerCase();
+    const q = searchKey(f.q.trim());
     return STUDIES.filter((s) => {
       if (!matchesCollection(s, f.preset)) return false;
       if (f.task !== "all" && s.task !== f.task) return false;
@@ -794,8 +792,10 @@
       }
 
       if (q) {
-        const hay = [
+        const hay = searchKey([
           s.id,
+          searchAliases[s.id],
+          s.url,
           s.title,
           s.model_tag,
           s.formal_id,
@@ -804,9 +804,7 @@
           s.kan_role,
           s.results,
           s.limitations,
-        ]
-          .join(" ")
-          .toLowerCase();
+        ].join(" "));
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -929,6 +927,9 @@
         )}</span>
         <span class="badge ${evClass[s.evidence_cat] || "ev-D"}">${escHtml(tr(LABELS.evidence[s.evidence_cat]))}</span>
         <span class="badge ${dirClass[s.direction] || "dir-ind"}">${escHtml(tr(LABELS.direction[s.direction]))}</span>
+        <a href="#study/${escHtml(s.id)}" target="_blank" rel="noopener" class="btn-outline" style="padding:3px 10px; font-size:0.75rem;">
+          ${state.lang === "zh" ? "此记录的链接 ↗" : "Record permalink ↗"}
+        </a>
         ${
           s.url
             ? `<a href="${escHtml(s.url)}" target="_blank" rel="noopener" class="btn-primary-sm" style="padding:3px 10px; font-size:0.75rem;">View study (${escHtml(
@@ -962,6 +963,32 @@
       .join("");
 
     modal.classList.add("open");
+    modal.querySelector(".modal-card").scrollTop = 0;
+    if (location.protocol !== "file:") history.replaceState(null, "", "#study/" + s.id);
+  }
+
+  function closeStudyModal() {
+    const modal = document.getElementById("studyModal");
+    if (!modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    if (location.hash.startsWith("#study/")) {
+      if (location.protocol === "file:") location.replace("#explorer");
+      else history.replaceState(null, "", "#explorer");
+    }
+  }
+
+  function followHash() {
+    const hash = location.hash.slice(1);
+    if (hash.startsWith("study/")) {
+      const id = hash.slice("study/".length);
+      if (STUDIES.some((s) => s.id === id)) {
+        if (state.activeTab !== "explorer") switchTab("explorer", false);
+        openStudyModal(id);
+        return;
+      }
+    }
+    closeStudyModal();
+    switchTab(hash.startsWith("study/") ? "explorer" : hash || "overview");
   }
 
   function exportFiltered(format) {
@@ -1022,8 +1049,8 @@
       sub: { en: "Physics-aligned resonance line shapes for CEST-MRI", zh: "对齐化学交换饱和转移磁共振 (CEST-MRI) 物理共振线型" },
       formula: "φ(x) = Σₘ Aₘ · (Γₘ / 2)² / [ (x − δₘ)² + (Γₘ / 2)² ]",
       note: {
-        en: "<strong>Medical Imaging Context (Wang et al., 2025 — CEST-LKAN):</strong> Aligning KAN edge bases directly with physical Lorentzian Z-spectrum pools reduced quantification test loss by 28%–32% and cut training time by ~37% vs. MLP baselines. Requires testing against both generic B-spline KAN and parameter-matched MLP.",
-        zh: "<strong>医学影像语境（CEST-LKAN, MRM 2025）：</strong>将边函数直接设计为符合磁共振物理机制的洛伦兹线型，相比同规模 MLP 降低约 28%–32% 定量误差并缩短 37% 训练时间——展示了“明确函数先验”场景下 KAN 的核心价值。",
+        en: '<strong>CEST MRI:</strong> Compared with an MLP, KAN and LKAN reduced average test loss by 28.37% and 32.17%, respectively. For the [43, 100, 9] network, LKAN trained in 37.26% less time than KAN. The MLP trained fastest. <a href="https://doi.org/10.1002/mrm.30548" target="_blank" rel="noopener">Wang et al. (2025), Fig. 2E ↗</a> · <a href="#study/STUDY001" target="_blank" rel="noopener">Study record ↗</a>',
+        zh: '<strong>CEST 磁共振成像：</strong>与 MLP 相比，KAN 和 LKAN 的平均测试损失分别降低了 28.37% 和 32.17%。在 [43, 100, 9] 网络配置下，LKAN 的训练时间比 KAN 短 37.26%，三者中 MLP 训练最快。<a href="https://doi.org/10.1002/mrm.30548" target="_blank" rel="noopener">Wang 等（2025），图 2E ↗</a> · <a href="#study/STUDY001" target="_blank" rel="noopener">查看研究记录 ↗</a>',
       },
     },
     chebyshev: {
@@ -1114,6 +1141,11 @@
       ];
     }
 
+    // Shared settings (notably G) have different bounds for different bases.
+    // Keep the plotted function and numeric labels in sync with the native sliders.
+    for (const { key, min, max } of sliders) {
+      state.sandbox[key] = Math.min(max, Math.max(min, state.sandbox[key]));
+    }
     wrap.innerHTML = sliders
       .map(
         (sl) => `<div class="slider-row">
@@ -1809,9 +1841,12 @@
 
     // Modals
     const studyModal = document.getElementById("studyModal");
-    document.getElementById("studyModalClose")?.addEventListener("click", () => studyModal?.classList.remove("open"));
+    document.getElementById("studyModalClose")?.addEventListener("click", closeStudyModal);
     studyModal?.addEventListener("click", (e) => {
-      if (e.target === studyModal) studyModal.classList.remove("open");
+      if (e.target === studyModal) closeStudyModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeStudyModal();
     });
 
     const citeModal = document.getElementById("citeModal");
@@ -1842,6 +1877,6 @@
   applyTheme();
   bindEvents();
   applyLanguage();
-  if (location.hash) switchTab(location.hash.slice(1));
-  window.addEventListener("hashchange", () => switchTab(location.hash.slice(1) || "overview"));
+  if (location.hash) followHash();
+  window.addEventListener("hashchange", followHash);
 })();
