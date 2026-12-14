@@ -42,35 +42,32 @@
   const I18N = {
     en: {
       brandTitle: "KAN-MedIA Evidence Atlas",
-      tabOverview: "Overview & Matrix",
-      tabExplorer: "138-Study Explorer",
-      tabSandbox: "Edge-Basis Sandbox",
-      tabAdvisor: "Study Designer & Checklist",
-      btnCite: "Cite BibTeX",
-      btnPaper: "Paper (DOI) ↗",
-      heroWindow: "Window: Jan 2024 – Feb 2026",
-      heroTitleHtml: "A Review of <span>Kolmogorov–Arnold Networks</span> for Medical Image Analysis",
-      heroLead:
-        "An auditable evidence reconstruction and methodological synthesis across 138 independent medical-imaging studies. Rather than treating reported metrics as a cross-paper leaderboard, this companion toolkit separates whole-model headline results from isolated KAN-specific contribution evidence across four modular integration mechanisms (A–D).",
-      kpi1Label: "Audited Evidence Corpus",
-      kpi1Sub: "3,029 unique records screened · 127 Tier A + 11 Tier B",
-      kpi2Label: "Modular Integration (A–D)",
-      kpi2Val: "4 Mechanisms",
-      kpi2Sub: "Backbone 33 · Bottleneck 84 · Physics/INR 6 · Head 15",
-      kpi3Label: "KAN Attribution Rigor",
-      kpi3Sub: "48 Moderate (B) · 46 Compound (C) · 44 Insufficient (D)",
-      kpi4Label: "Headline vs. Isolation",
-      kpi4Sub: "68 favorable full models, only 28 with moderate KAN evidence",
-      ovHeading: "Interactive Evidence Landscape (Click Any Cell to Filter Studies)",
-      ovSub: "Every number below is linked directly to Supplementary Table S1. Click any matrix cell or modular paradigm card to inspect the exact underlying studies.",
-      mat1Title: "Whole-Model Direction × KAN-Specific Contribution Evidence",
-      mat1Sub: "Separating reported full-model gains from controlled evidence isolating the KAN module",
-      mat1Callout:
-        "<strong>Core Finding:</strong> Zero studies satisfied Category A (complete resource-matched factorial attribution). Among 68 studies reporting favorable full-model performance, 40 simultaneously altered attention, Mamba/state-space blocks, losses, or lacked defensible KAN-only controls.",
-      mat2Title: "Primary Medical Task × Modular Integration Placement (A–D)",
-      mat2Sub: "Distribution of 138 independent studies across clinical imaging tasks and architectural depths",
-      paraHeading: "Four Modular KAN Integration Paradigms (Section 3.1)",
-      paraSub: "Click any paradigm card to browse all corresponding studies in the 138-Study Explorer.",
+      tabOverview: "Overview",
+      tabExplorer: "Explorer",
+      tabSandbox: "Sandbox",
+      tabAdvisor: "Study design",
+      btnCite: "Cite",
+      btnPaper: "Read paper ↗",
+      heroWindow: "138 studies · Jan 2024 – Feb 2026",
+      heroTitleHtml: "A review of <span>Kolmogorov–Arnold networks</span> for medical image analysis",
+      authorNote: "¹ Jieyun Bai and Zhongguo Cai contributed equally. * Corresponding authors.",
+      heroQuestion: "What did KAN itself contribute?",
+      heroLead: "68 studies reported better overall performance. How well did they isolate the effect of KAN?",
+      moderateLabel: "Moderate evidence ↗",
+      weakLabel: "Weak or insufficient ↗",
+      browseAll: "Explore all 138 studies →",
+      ovHeading: "Evidence across 138 studies",
+      ovSub: "Select a count to inspect the studies behind it. Each matrix uses a different classification from Supplementary Table S1.",
+      mat1Title: "Model performance and evidence for KAN",
+      mat1Sub: "How well did each comparison isolate the contribution of KAN?",
+      mat1Callout: "<strong>No study met the strictest standard (A).</strong> This requires a fully controlled, resource-matched factorial comparison. A favorable result for the full model alone cannot establish how much KAN contributed.",
+      mat2Title: "Medical imaging tasks and KAN placement",
+      mat2Sub: "Where did researchers place KAN in their models?",
+      paraHeading: "Four ways to integrate KAN",
+      paraSub: "Select an architecture to explore the corresponding studies.",
+      expHeading: "Study explorer",
+      expSub: "Choose a collection, then narrow it by keyword or filters. Export the matching records as CSV or JSON.",
+      searchPlaceholder: "Search by study ID, model, dataset, modality or DOI…",
       paperFigsHeading: "Paper Architecture & Framework Figures (Figs. 4 & 7)",
       paperFigsSub: "High-resolution schematic diagrams rendered directly from our original vector manuscript figures",
       prismaHeading: "Reproducible Retrospective Evidence Reconstruction (PRISMA Audit Trail)",
@@ -126,35 +123,32 @@
     },
     zh: {
       brandTitle: "医学影像 KAN 证据图谱",
-      tabOverview: "总览与证据矩阵",
-      tabExplorer: "138 篇证据检索",
-      tabSandbox: "KAN 边函数沙盒",
-      tabAdvisor: "实验选型与报告自查",
-      btnCite: "引用 BibTeX",
-      btnPaper: "阅读原文 (DOI) ↗",
-      heroWindow: "检索窗口：2024.01 – 2026.02",
-      heroTitleHtml: "医学图像分析中的 <span>Kolmogorov–Arnold 网络 (KAN)</span> 综述",
-      heroLead:
-        "基于 138 项独立医学影像研究的可审计证据重构与方法学综述（CMIG 2026）。本交互式门户不把跨文献指标当成简单排行榜，而是通过 A–D 四大模块集成机制，将“全模型表面性能方向”与“受控隔离的 KAN 独立贡献证据”严格区分。",
-      kpi1Label: "可审计证据重构漏斗",
-      kpi1Sub: "初筛 3,029 条去重记录 · Tier A 直接影像 127 + Tier B 派生表征 11",
-      kpi2Label: "四大模块集成范式 (A–D)",
-      kpi2Val: "4 类嵌入位置",
-      kpi2Sub: "A 骨干级 33 · B 瓶颈/Token 级 84 · C 物理/INR 6 · D 任务头 15",
-      kpi3Label: "KAN 独立归因证据等级",
-      kpi3Sub: "B 级中等证据 48 · C 级复合改造 46 · D 级证据不足 44",
-      kpi4Label: "全模型报喜 vs 独立归因",
-      kpi4Sub: "68 篇报告全模型占优，仅 28 篇具备中等以上 KAN 独立消融证据",
-      ovHeading: "交互式定量证据全景（点击任意矩阵单元格直接筛选文献）",
-      ovSub: "下方所有统计均由补充材料表 S1 实时聚合生成。点击任意数字单元格或模块卡片，即可跳转查看对应的原始研究与审稿级局限性剖析。",
-      mat1Title: "全模型结果方向 × KAN 独立贡献证据等级（二维归因矩阵）",
-      mat1Sub: "剥离注意力/Mamba/多尺度等复合改动，检验 KAN 组件本身的受控增量价值",
-      mat1Callout:
-        "<strong>核心发现：</strong>全部 138 项研究中，<strong>0 项</strong>达到最严格的 A 级（预算严格匹配的完整析因对照）。在 68 篇宣称全模型优于基线的研究中，有 40 篇混杂了其他结构改动或缺乏可辩护的 KAN 单一变量消融。",
-      mat2Title: "医学影像核心任务 × KAN 模块化集成位置 (A–D)",
-      mat2Sub: "138 项独立研究在 7 类临床影像任务与 4 种架构深度上的分布",
-      paraHeading: "四大 KAN 模块化集成机制（第 3.1 节）",
-      paraSub: "点击任一范式卡片即可在证据浏览器中查看该类别下的全部研究。",
+      tabOverview: "概览",
+      tabExplorer: "文献库",
+      tabSandbox: "函数沙盒",
+      tabAdvisor: "实验设计",
+      btnCite: "引用",
+      btnPaper: "阅读原文 ↗",
+      heroWindow: "138 项研究 · 2024 年 1 月至 2026 年 2 月",
+      heroTitleHtml: "医学图像分析中的 <span>Kolmogorov–Arnold 网络</span>综述",
+      authorNote: "¹ Jieyun Bai 与 Zhongguo Cai 为共同第一作者，贡献相同。* 通讯作者。",
+      heroQuestion: "模型表现更好，KAN 贡献了多少？",
+      heroLead: "68 项研究报告了整体模型性能提升。它们提供了多强的证据，能将提升归因于 KAN 本身？",
+      moderateLabel: "中等证据 ↗",
+      weakLabel: "证据较弱或不足 ↗",
+      browseAll: "浏览全部 138 项研究 →",
+      ovHeading: "138 项研究的证据分布",
+      ovSub: "点击矩阵中的非零数字，查看对应的研究。两张矩阵分别按补充表 S1 的不同维度分类。",
+      mat1Title: "模型表现与 KAN 归因证据",
+      mat1Sub: "对照实验能否单独衡量 KAN 的贡献？",
+      mat1Callout: "<strong>没有研究达到最严格的 A 级标准。</strong>该等级要求在资源预算匹配的条件下完成完整的析因对照。仅凭整体模型表现提升，无法判断 KAN 的独立贡献。",
+      mat2Title: "医学影像任务与 KAN 嵌入位置",
+      mat2Sub: "研究者将 KAN 用到了模型的哪些位置？",
+      paraHeading: "四种 KAN 集成方式",
+      paraSub: "选择一种结构，查看对应的研究。",
+      expHeading: "研究文献库",
+      expSub: "选择一个专题后，可按关键词和其他条件继续筛选。匹配结果可导出为 CSV 或 JSON。",
+      searchPlaceholder: "搜索文献编号、模型、数据集、模态或 DOI…",
       paperFigsHeading: "论文原始矢量架构图全景（原文 Fig. 4 & Fig. 7）",
       paperFigsSub: "由手稿原始矢量 PDF 直出的高分辨率方法学总览图与流水线模块嵌入位置示意图",
       prismaHeading: "可复现回顾性证据重构流程（PRISMA 全链路审计台账）",
@@ -255,9 +249,17 @@
 
   /* -------------------- Tab & Theme & Language -------------------- */
   function switchTab(tabId) {
+    if (!["overview", "explorer", "sandbox", "advisor"].includes(tabId)) return;
     state.activeTab = tabId;
+    document.querySelector(".hero").hidden = tabId !== "overview";
+    if (location.protocol !== "file:" && location.hash !== "#" + tabId) {
+      history.replaceState(null, "", "#" + tabId);
+    }
+    window.scrollTo({ top: 0, behavior: "instant" });
     document.querySelectorAll(".nav-tab").forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.tab === tabId);
+      if (btn.dataset.tab === tabId) btn.setAttribute("aria-current", "page");
+      else btn.removeAttribute("aria-current");
     });
     document.querySelectorAll(".tab-panel").forEach((panel) => {
       panel.classList.toggle("active", panel.id === `panel-${tabId}`);
@@ -270,7 +272,7 @@
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     const btn = document.getElementById("themeToggle");
-    if (btn) btn.textContent = state.theme === "dark" ? "☀️" : "🌙";
+    if (btn) btn.textContent = state.theme === "dark" ? "☀" : "◐";
     if (state.activeTab === "sandbox") requestAnimationFrame(drawSandbox);
   }
 
@@ -616,7 +618,7 @@
     renderPresetChips();
     renderStudyList();
     switchTab("explorer");
-    window.scrollTo({ top: 0, behavior: "smooth" });
+
   }
 
   /* -------------------- TAB 2: 138-Study Explorer -------------------- */
@@ -722,58 +724,63 @@
     });
   }
 
+  // Collections are independent of the dropdowns. Search and filters narrow
+  // the selected collection. Changing the collection starts a fresh query.
+  const collections = [
+    { id: "all", en: "All studies", zh: "全部研究" },
+    { id: "fav_mod", en: "Favorable + moderate KAN evidence", zh: "全模型占优且有中等归因证据" },
+    { id: "physics_inr", en: "Physics-informed / INR", zh: "物理先验与隐式表示" },
+    { id: "confounded_fav", en: "Favorable + weak or insufficient evidence", zh: "全模型占优但证据较弱或不足" },
+    { id: "tradeoffs", en: "Mixed results or no gain", zh: "结果不一或无增益" },
+    { id: "manual_qa", en: "Full-text manual QA", zh: "全文逐字段人工核验" },
+  ];
+
+  function matchesCollection(s, id) {
+    switch (id) {
+      case "fav_mod":
+        return s.direction === "favorable_full_model" && s.evidence_cat === "B_moderate";
+      case "physics_inr":
+        return s.integration === "physics_informed_or_INR";
+      case "confounded_fav":
+        return s.direction === "favorable_full_model" &&
+          ["C_weak_compound", "D_insufficient"].includes(s.evidence_cat);
+      case "tradeoffs":
+        return ["mixed_or_tradeoff", "unfavorable_or_no_gain"].includes(s.direction);
+      case "manual_qa":
+        return s.qa_status === "manual full-text field QA complete";
+      default:
+        return true;
+    }
+  }
+
+  function selectCollection(id) {
+    state.filters = {
+      q: "", task: "all", integration: "all", evidence: "all", direction: "all",
+      modality: "all", yearTier: "all", preset: id,
+    };
+    syncFilterControlsFromState();
+    renderPresetChips();
+    renderStudyList();
+  }
+
   function renderPresetChips() {
-    const presets = [
-      { id: "all", en: "All Studies (138)", zh: "全部研究 (138)" },
-      { id: "fav_mod", en: "Favorable + Moderate KAN Evidence (28)", zh: "全模型占优 + 中等独立证据 (28)" },
-      { id: "physics_inr", en: "Physics-Informed / INR (6)", zh: "物理先验与隐式场 INR (6)" },
-      { id: "confounded_fav", en: "Favorable Headline, Weak/Insuf. Attribution (40)", zh: "表面占优但归因混杂/不足 (40)" },
-      { id: "tradeoffs", en: "Mixed / Trade-offs / Null Counterexamples (34)", zh: "权衡折中与无增益反例 (34)" },
-      { id: "manual_qa", en: "Full-Text Manual QA Reconciled (72)", zh: "全文逐字段人工核验集 (72)" },
-    ];
     const wrap = document.getElementById("presetChips");
     if (!wrap) return;
-    wrap.innerHTML = presets
-      .map(
-        (p) =>
-          `<button class="chip ${state.filters.preset === p.id ? "active" : ""}" data-preset="${p.id}">${escHtml(
-            p[state.lang]
-          )}</button>`
-      )
-      .join("");
+    wrap.innerHTML = collections.map((p) => {
+      const count = STUDIES.filter((s) => matchesCollection(s, p.id)).length;
+      const active = state.filters.preset === p.id;
+      return `<button class="chip ${active ? "active" : ""}" aria-pressed="${active}" data-preset="${p.id}">${escHtml(tr(p))} (${count})</button>`;
+    }).join("");
     wrap.querySelectorAll(".chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const pid = btn.dataset.preset;
-        state.filters = {
-          q: "",
-          task: "all",
-          integration: pid === "physics_inr" ? "physics_informed_or_INR" : "all",
-          evidence: pid === "fav_mod" ? "B_moderate" : "all",
-          direction: pid === "fav_mod" ? "favorable_full_model" : "all",
-          modality: "all",
-          yearTier: "all",
-          preset: pid,
-        };
-        syncFilterControlsFromState();
-        renderPresetChips();
-        renderStudyList();
-      });
+      btn.addEventListener("click", () => selectCollection(btn.dataset.preset));
     });
   }
 
   function getFilteredStudies() {
     const f = state.filters;
     const q = f.q.trim().toLowerCase();
-
     return STUDIES.filter((s) => {
-      if (f.preset === "confounded_fav") {
-        if (s.direction !== "favorable_full_model" || s.evidence_cat === "B_moderate") return false;
-      } else if (f.preset === "tradeoffs") {
-        if (s.direction !== "mixed_or_tradeoff" && s.direction !== "unfavorable_or_no_gain") return false;
-      } else if (f.preset === "manual_qa") {
-        if (!String(s.qa_status).includes("manual")) return false;
-      }
-
+      if (!matchesCollection(s, f.preset)) return false;
       if (f.task !== "all" && s.task !== f.task) return false;
       if (f.integration !== "all" && s.integration !== f.integration) return false;
       if (f.evidence !== "all" && s.evidence_cat !== f.evidence) return false;
@@ -806,6 +813,18 @@
     });
   }
 
+  const evClass = {
+    B_moderate: "ev-B",
+    C_weak_compound: "ev-C",
+    D_insufficient: "ev-D",
+  };
+  const dirClass = {
+    favorable_full_model: "dir-fav",
+    mixed_or_tradeoff: "dir-mix",
+    unfavorable_or_no_gain: "dir-unfav",
+    indeterminate_or_not_comparable: "dir-ind",
+  };
+
   function renderStudyList() {
     const filtered = getFilteredStudies();
     const countEl = document.getElementById("resultsCountText");
@@ -836,18 +855,6 @@
       physics_informed_or_INR: "tag-C",
       task_specific_head: "tag-D",
     };
-    const evClass = {
-      B_moderate: "ev-B",
-      C_weak_compound: "ev-C",
-      D_insufficient: "ev-D",
-    };
-    const dirClass = {
-      favorable_full_model: "dir-fav",
-      mixed_or_tradeoff: "dir-mix",
-      unfavorable_or_no_gain: "dir-unfav",
-      indeterminate_or_not_comparable: "dir-ind",
-    };
-
     container.innerHTML = filtered
       .map((s) => {
         const shortEv =
@@ -875,7 +882,7 @@
               <span class="badge ${evClass[s.evidence_cat] || "ev-D"}">${shortEv}</span>
             </div>
             <div style="font-size:0.76rem; color:var(--text-muted); margin-bottom:6px;">
-              <strong>${state.lang === "zh" ? "模态：" : "Modality:"}</strong> ${escHtml(s.modality)}
+              <strong>${state.lang === "zh" ? "模态：" : "Modality:"}</strong> ${escHtml(s.modality_tags?.join(" · ") || s.modality)}
             </div>
             <div class="study-snippet">${escHtml(s.kan_role)}</div>
           </div>
@@ -920,11 +927,11 @@
         <span class="badge" style="background:var(--bg-subtle); color:var(--text);">${escHtml(
           tr(LABELS.task[s.task])
         )}</span>
-        <span class="badge ev-B">${escHtml(tr(LABELS.evidence[s.evidence_cat]))}</span>
-        <span class="badge dir-fav">${escHtml(tr(LABELS.direction[s.direction]))}</span>
+        <span class="badge ${evClass[s.evidence_cat] || "ev-D"}">${escHtml(tr(LABELS.evidence[s.evidence_cat]))}</span>
+        <span class="badge ${dirClass[s.direction] || "dir-ind"}">${escHtml(tr(LABELS.direction[s.direction]))}</span>
         ${
           s.url
-            ? `<a href="${escHtml(s.url)}" target="_blank" rel="noopener" class="btn-primary-sm" style="padding:3px 10px; font-size:0.75rem;">Open Source (${escHtml(
+            ? `<a href="${escHtml(s.url)}" target="_blank" rel="noopener" class="btn-primary-sm" style="padding:3px 10px; font-size:0.75rem;">View study (${escHtml(
                 s.formal_id
               )}) ↗</a>`
             : ""
@@ -1650,38 +1657,13 @@
     const pBar = document.getElementById("checklistProgressBar");
     if (pBar) pBar.style.width = `${pct}%`;
 
-    const c5 = !!state.checklist.c5?.checked;
-    const c6 = !!state.checklist.c6?.checked;
-    const c7 = !!state.checklist.c7?.checked;
-    const c3 = !!state.checklist.c3?.checked;
-
-    const badge = document.getElementById("predictedEvidenceBadge");
-    if (badge) {
-      if (c5 && c6 && c7 && c3) {
-        badge.className = "badge dir-fav";
-        badge.textContent =
-          state.lang === "zh"
-            ? "预期最高归因等级：Cat. A（强/受控析因证据）"
-            : "Estimated Max Attribution Grade: Cat. A (Strong)";
-      } else if (c5 && c6) {
-        badge.className = "badge ev-B";
-        badge.textContent =
-          state.lang === "zh"
-            ? "预期最高归因等级：Cat. B（中等/同架构替换消融）"
-            : "Estimated Max Attribution Grade: Cat. B (Moderate)";
-      } else if (done >= 4) {
-        badge.className = "badge ev-C";
-        badge.textContent =
-          state.lang === "zh"
-            ? "预期最高归因等级：Cat. C（弱/复合混杂证据 — 缺少 KAN 单一消融）"
-            : "Estimated Max Attribution Grade: Cat. C (Weak/Compound)";
-      } else {
-        badge.className = "badge ev-D";
-        badge.textContent =
-          state.lang === "zh"
-            ? "预期最高归因等级：Cat. D（归因证据不足）"
-            : "Estimated Max Attribution Grade: Cat. D (Insufficient)";
-      }
+    // Reporting completeness does not establish a study’s causal design.
+    const hint = document.getElementById("checklistHint");
+    if (hint) {
+      const controls = ["c5", "c6", "c7"].filter(id => state.checklist[id]?.checked).length;
+      hint.textContent = state.lang === "zh"
+        ? `已报告 ${controls}/3 项关键对照。清单仅记录报告完整度。归因证据等级需另行审查实验设计与结果。`
+        : `Core controls reported: ${controls}/3. This checklist tracks reporting completeness. Grading KAN evidence requires a separate review of the design and results.`;
     }
 
     const preview = document.getElementById("checklistPreviewBox");
@@ -1690,6 +1672,21 @@
 
   /* -------------------- Event Wiring & Init -------------------- */
   function bindEvents() {
+    document.querySelectorAll(".study-insight [data-sample]").forEach((button) => {
+      const group = button.dataset.sample;
+      const count = STUDIES.filter((s) => matchesCollection(s, group)).length;
+      button.querySelector("b").textContent = count;
+      button.querySelector(".dot-grid").innerHTML = "<i></i>".repeat(count);
+      button.addEventListener("click", () => {
+        selectCollection(group);
+        switchTab("explorer");
+      });
+    });
+    document.querySelector(".all-studies").addEventListener("click", (event) => {
+      event.preventDefault();
+      selectCollection("all");
+      switchTab("explorer");
+    });
     document.querySelectorAll(".nav-tab").forEach((btn) => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
@@ -1709,8 +1706,6 @@
     // Search & Filters
     document.getElementById("searchInput")?.addEventListener("input", (e) => {
       state.filters.q = e.target.value;
-      state.filters.preset = "custom";
-      renderPresetChips();
       renderStudyList();
     });
 
@@ -1724,26 +1719,12 @@
     ].forEach(([elId, key]) => {
       document.getElementById(elId)?.addEventListener("change", (e) => {
         state.filters[key] = e.target.value;
-        state.filters.preset = "custom";
-        renderPresetChips();
         renderStudyList();
       });
     });
 
     document.getElementById("resetFiltersBtn")?.addEventListener("click", () => {
-      state.filters = {
-        q: "",
-        task: "all",
-        integration: "all",
-        evidence: "all",
-        direction: "all",
-        modality: "all",
-        yearTier: "all",
-        preset: "all",
-      };
-      syncFilterControlsFromState();
-      renderPresetChips();
-      renderStudyList();
+      selectCollection("all");
     });
 
     document.getElementById("exportCsvBtn")?.addEventListener("click", () => exportFiltered("csv"));
@@ -1861,4 +1842,6 @@
   applyTheme();
   bindEvents();
   applyLanguage();
+  if (location.hash) switchTab(location.hash.slice(1));
+  window.addEventListener("hashchange", () => switchTab(location.hash.slice(1) || "overview"));
 })();

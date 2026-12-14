@@ -4497,7 +4497,7 @@
       "task_label": "Segmentation",
       "modality": "Medical imaging modality not explicit in title/abstract extraction",
       "modality_tags": [
-        "Other / Unspecified"
+        "OCT / Ophthalmic"
       ],
       "integration": "bottleneck_or_token_level",
       "integration_label": "(B) Bottleneck / Token-Level Fusion",

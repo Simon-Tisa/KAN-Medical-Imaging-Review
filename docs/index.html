@@ -8,74 +8,62 @@
   <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
 <body>
-  <!-- Sticky Top Navigation -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
+      <a class="brand" href="#overview">
+        <svg width="30" height="26" viewBox="0 0 30 26" fill="none" stroke-linecap="round" stroke-width="2" aria-hidden="true">
+          <path d="M2 19C9 19 8 4 15 4S21 19 28 19" stroke="#65eed2"/>
+          <path d="M2 8C9 8 8 22 15 22S21 8 28 8" stroke="#82acff"/>
+        </svg>
         <span data-i18n="brandTitle">KAN-MedIA Evidence Atlas</span>
-        <span class="brand-badge">CMIG 2026 · 102827</span>
-      </div>
-
-      <nav class="nav-tabs" role="tablist" aria-label="Portal sections">
-        <button class="nav-tab active" data-tab="overview" data-i18n="tabOverview">Overview &amp; Matrix</button>
-        <button class="nav-tab" data-tab="explorer" data-i18n="tabExplorer">138-Study Explorer</button>
-        <button class="nav-tab" data-tab="sandbox" data-i18n="tabSandbox">Edge-Basis Sandbox</button>
-        <button class="nav-tab" data-tab="advisor" data-i18n="tabAdvisor">Study Designer &amp; Checklist</button>
+      </a>
+      <nav class="nav-tabs" aria-label="Atlas">
+        <button class="nav-tab active" data-tab="overview" data-i18n="tabOverview" aria-current="page">Overview</button>
+        <button class="nav-tab" data-tab="explorer" data-i18n="tabExplorer">Explorer</button>
+        <button class="nav-tab" data-tab="sandbox" data-i18n="tabSandbox">Sandbox</button>
+        <button class="nav-tab" data-tab="advisor" data-i18n="tabAdvisor">Study design</button>
       </nav>
-
       <div class="topbar-actions">
         <button id="langToggle" class="btn-ghost" title="Switch Language / 切换中英文">中文</button>
-        <button id="themeToggle" class="btn-ghost" title="Toggle Dark/Light Mode">🌙</button>
-        <button id="citeBtn" class="btn-ghost" data-i18n="btnCite">Cite BibTeX</button>
-        <a href="https://github.com/Simon-Tisa/KAN-Medical-Imaging-Review" target="_blank" rel="noopener" class="btn-ghost">GitHub ↗</a>
-        <a href="https://doi.org/10.1016/j.compmedimag.2026.102827" target="_blank" rel="noopener" class="btn-primary-sm" data-i18n="btnPaper">Paper (DOI) ↗</a>
+        <button id="themeToggle" class="btn-ghost" title="Toggle Dark/Light Mode">◐</button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Banner -->
-  <section class="hero">
+  <section class="hero" id="overview">
     <div class="hero-inner">
-      <div class="hero-pills">
-        <span class="hero-pill">Computerized Medical Imaging and Graphics · Vol. 136 (2026) 102827</span>
-        <span class="hero-pill mono">DOI: 10.1016/j.compmedimag.2026.102827</span>
-        <span class="hero-pill" data-i18n="heroWindow">Window: Jan 2024 – Feb 2026</span>
+      <div class="hero-paper">
+        <div class="hero-kicker">Computerized Medical Imaging and Graphics · 2026</div>
+        <h1 id="heroTitle">A review of <span>Kolmogorov–Arnold networks</span> for medical image analysis</h1>
+        <p class="hero-authors">
+          <strong>Jieyun Bai</strong><sup>1,*</sup> · <strong>Zhongguo Cai</strong><sup>1</sup> · Rongshun Yang · Karim Lekadir · Shuo Li<sup>*</sup>
+        </p>
+        <p class="author-note" data-i18n="authorNote">¹ Jieyun Bai and Zhongguo Cai contributed equally. * Corresponding authors.</p>
+        <div class="hero-links">
+          <a href="https://doi.org/10.1016/j.compmedimag.2026.102827" target="_blank" rel="noopener" class="btn-primary-sm" data-i18n="btnPaper">Read paper ↗</a>
+          <button id="citeBtn" class="btn-ghost" data-i18n="btnCite">Cite</button>
+          <a href="https://github.com/Simon-Tisa/KAN-Medical-Imaging-Review" target="_blank" rel="noopener" class="btn-ghost">GitHub ↗</a>
+        </div>
       </div>
-      <h1 id="heroTitle">
-        A Review of <span>Kolmogorov–Arnold Networks</span> for Medical Image Analysis
-      </h1>
-      <p class="hero-authors">
-        <strong>Jieyun Bai*</strong><sup>1</sup> · <strong>Zhongguo Cai</strong><sup>1</sup> · <strong>Rongshun Yang</strong> · <strong>Karim Lekadir</strong> · <strong>Shuo Li*</strong>
-      </p>
-      <p class="hero-lead" data-i18n="heroLead">
-        An auditable evidence reconstruction and methodological synthesis across 138 independent medical-imaging studies. Rather than treating reported metrics as a cross-paper leaderboard, this companion toolkit separates whole-model headline results from isolated KAN-specific contribution evidence across four modular integration mechanisms (A–D).
-      </p>
-
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-label" data-i18n="kpi1Label">Audited Evidence Corpus</div>
-          <div class="kpi-value">5,108 → 138</div>
-          <div class="kpi-sub" data-i18n="kpi1Sub">3,029 unique records screened · 127 Tier A + 11 Tier B</div>
+      <div class="study-insight">
+        <p class="insight-kicker" data-i18n="heroWindow">138 studies · Jan 2024 – Feb 2026</p>
+        <h2 data-i18n="heroQuestion">What did KAN itself contribute?</h2>
+        <p class="hero-lead" data-i18n="heroLead">68 studies reported better overall performance. How well did they isolate the effect of KAN?</p>
+        <div class="evidence-pair">
+          <button data-sample="fav_mod">
+            <span class="dot-grid" aria-hidden="true"></span>
+            <b>28</b><span data-i18n="moderateLabel">Moderate evidence ↗</span>
+          </button>
+          <button data-sample="confounded_fav">
+            <span class="dot-grid" aria-hidden="true"></span>
+            <b>40</b><span data-i18n="weakLabel">Weak or insufficient ↗</span>
+          </button>
         </div>
-        <div class="kpi-card">
-          <div class="kpi-label" data-i18n="kpi2Label">Modular Integration (A–D)</div>
-          <div class="kpi-value" data-i18n="kpi2Val">4 Mechanisms</div>
-          <div class="kpi-sub" data-i18n="kpi2Sub">Backbone 33 · Bottleneck 84 · Physics/INR 6 · Head 15</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label" data-i18n="kpi3Label">KAN Attribution Rigor</div>
-          <div class="kpi-value">0 / 138 Cat. A</div>
-          <div class="kpi-sub" data-i18n="kpi3Sub">48 Moderate (B) · 46 Compound (C) · 44 Insufficient (D)</div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-label" data-i18n="kpi4Label">Headline vs. Isolation</div>
-          <div class="kpi-value">68 vs. 28</div>
-          <div class="kpi-sub" data-i18n="kpi4Sub">68 favorable full models, only 28 with moderate KAN evidence</div>
-        </div>
+        <a class="all-studies" href="#explorer" data-i18n="browseAll">Explore all 138 studies →</a>
       </div>
     </div>
   </section>
+
 
   <!-- Main Interactive Content -->
   <main class="container">
@@ -90,7 +78,7 @@
         <div class="card">
           <h3 data-i18n="mat1Title">Whole-Model Direction × KAN-Specific Contribution Evidence</h3>
           <p class="card-subtitle" data-i18n="mat1Sub">Separating reported full-model gains from controlled evidence isolating the KAN module</p>
-          <div id="attributionMatrixContainer"></div>
+          <div id="attributionMatrixContainer" class="matrix-scroll" tabindex="0"></div>
           <div class="callout-banner" data-i18n="mat1Callout">
             <strong>Core Finding:</strong> Zero studies satisfied Category A (complete resource-matched factorial attribution). Among 68 studies reporting favorable full-model performance, 40 simultaneously altered attention, Mamba/state-space blocks, losses, or lacked defensible KAN-only controls.
           </div>
@@ -99,7 +87,7 @@
         <div class="card">
           <h3 data-i18n="mat2Title">Primary Medical Task × Modular Integration Placement (A–D)</h3>
           <p class="card-subtitle" data-i18n="mat2Sub">Distribution of 138 independent studies across clinical imaging tasks and architectural depths</p>
-          <div id="taskIntegrationContainer"></div>
+          <div id="taskIntegrationContainer" class="matrix-scroll" tabindex="0"></div>
         </div>
       </div>
 
@@ -114,11 +102,11 @@
         <p class="card-subtitle" data-i18n="paperFigsSub">High-resolution schematic diagrams rendered directly from our original vector manuscript figures</p>
         <div class="grid-2" style="margin-bottom:0;">
           <div>
-            <img src="assets/figures/fig4_review_overview.png" alt="Paper Figure 4 Overview" style="width:100%; border-radius:10px; border:1px solid var(--border);" loading="lazy" />
+            <a class="zoom-figure" href="assets/figures/fig4_review_overview.png" target="_blank" rel="noopener"><img src="assets/figures/fig4_review_overview.png" alt="Paper Figure 4 Overview" style="width:100%; border-radius:10px; border:1px solid var(--border);" loading="lazy" /></a>
             <div style="font-size:0.76rem; color:var(--text-muted); margin-top:6px;"><strong>Fig. 4:</strong> End-to-end five-pillar overview (illustrative thumbnails adapted from BreastMNIST/MedMNIST, BUSI, and Brain Tumor MRI). Reproduced from Bai et al., CMIG 136 (2026) 102827, © 2026 Elsevier Ltd.</div>
           </div>
           <div>
-            <img src="assets/figures/fig7_pipeline_integration.png" alt="Paper Figure 7 Pipeline Integration" style="width:100%; border-radius:10px; border:1px solid var(--border);" loading="lazy" />
+            <a class="zoom-figure" href="assets/figures/fig7_pipeline_integration.png" target="_blank" rel="noopener"><img src="assets/figures/fig7_pipeline_integration.png" alt="Paper Figure 7 Pipeline Integration" style="width:100%; border-radius:10px; border:1px solid var(--border);" loading="lazy" /></a>
             <div style="font-size:0.76rem; color:var(--text-muted); margin-top:6px;"><strong>Fig. 7:</strong> Schematic KAN insertion locations (A–D) across a medical-imaging pipeline (segmentation example adapted from BUSI). Reproduced from Bai et al., CMIG 136 (2026) 102827, © 2026 Elsevier Ltd.</div>
           </div>
         </div>
@@ -175,7 +163,7 @@
       </div>
 
       <div class="results-toolbar">
-        <div id="resultsCountText">Showing 138 of 138 studies</div>
+        <div id="resultsCountText" role="status">Showing 138 of 138 studies</div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button id="exportCsvBtn" class="btn-outline" data-i18n="btnExportCsv">⬇ Export Filtered CSV</button>
           <button id="exportJsonBtn" class="btn-outline" data-i18n="btnExportJson">⬇ Export Filtered JSON</button>
@@ -325,12 +313,12 @@
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns: 1fr auto; gap:14px; align-items:center; margin-bottom:16px;">
+        <div style="display:grid; grid-template-columns: minmax(0,1fr); gap:14px; align-items:center; margin-bottom:16px;">
           <div>
             <input type="text" id="studyTitleInput" class="search-input" style="width:100%; margin-bottom:10px;" placeholder="Optional: Enter your manuscript or model name (e.g., MyKAN-UNet for 3D Cardiac MRI Segmentation)" />
             <div style="display:flex; justify-content:space-between; font-size:0.82rem; font-weight:600; margin-bottom:5px;">
               <span id="checklistProgressText">0 / 16 items reported (0%)</span>
-              <span id="predictedEvidenceBadge" class="badge ev-D">Estimated Max Attribution Grade: Cat. D</span>
+
             </div>
             <div class="progress-bar-outer">
               <div id="checklistProgressBar" class="progress-bar-inner" style="width:0%;"></div>
@@ -338,6 +326,7 @@
           </div>
         </div>
 
+        <p class="reporting-note" id="checklistHint" role="status"></p>
         <div id="checklistContainer"></div>
 
         <details style="margin-top:14px;">

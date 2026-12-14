@@ -4,7 +4,7 @@ Generate crisp, publication-grade SVG infographic cards for GitHub READMEs
 directly from data/S1_study_level_evidence_matrix.csv (zero external dependencies).
 
 Outputs in assets/figures/:
-  1. hero_banner.svg         (1200 x 370)
+  1. hero_banner.svg         (1200 x 310)
   2. evidence_landscape.svg  (1200 x 560)
   3. modular_paradigms.svg   (1200 x 530)
   4. decision_quadrant.svg   (1200 x 500)
@@ -43,114 +43,59 @@ def curve_path(points: list[tuple[float, float]]) -> str:
 
 
 def build_hero_banner(studies: list[dict]) -> str:
-    n_total = len(studies)
-    n_tier_a = sum(1 for s in studies if s["input_scope_tier"] == "Tier A")
-    n_tier_b = sum(1 for s in studies if s["input_scope_tier"] == "Tier B")
-    n_mod = sum(1 for s in studies if s["kan_specific_contribution_evidence_category"] == "B_moderate")
-    n_comp = sum(1 for s in studies if s["kan_specific_contribution_evidence_category"] == "C_weak_compound")
-    n_insuf = sum(1 for s in studies if s["kan_specific_contribution_evidence_category"] == "D_insufficient")
-
-    # Decorative mathematical basis curves in the top-right background
-    pts_lorentz = []
-    pts_spline = []
-    pts_cheb = []
-    for i in range(120):
-        t = -1.0 + 2.0 * i / 119.0
-        px = 828 + (t + 1.0) * 158
-        # Lorentzian peak
-        y_lor = 1.0 / (1.0 + (t / 0.28) ** 2)
-        pts_lorentz.append((px, 215 - y_lor * 125))
-        # B-spline-like smooth composite
-        y_sp = 0.55 * math.sin(2.6 * t) + 0.35 * math.exp(-((t - 0.35) ** 2) / 0.12)
-        pts_spline.append((px, 165 - y_sp * 68))
-        # Chebyshev T_4(t)
-        y_ch = math.cos(4 * math.acos(max(-1.0, min(1.0, t))))
-        pts_cheb.append((px, 155 - y_ch * 42))
-
-    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-label="A review of Kolmogorov-Arnold networks for medical image analysis banner">
+    """Render the favorable row of the evidence matrix from Table S1."""
+    favorable = [
+        s for s in studies if s["whole_model_result_direction"] == "favorable_full_model"
+    ]
+    evidence = collections.Counter(
+        s["kan_specific_contribution_evidence_category"] for s in favorable
+    )
+    moderate = evidence["B_moderate"]
+    weak = evidence["C_weak_compound"] + evidence["D_insufficient"]
+    if (len(studies), len(favorable), moderate, weak) != (138, 68, 28, 40):
+        raise ValueError("Revisit the diagram layout if the published evidence changes.")
+    dots = []
+    for col in range(17):
+        fill = "#78efda" if col < 7 else "#afbffc"
+        for row in range(4):
+            x = 808 + col * 19 + (12 if col >= 7 else 0)
+            dots.append(f'<circle cx="{x}" cy="{144 + row * 18}" r="6" fill="{fill}"/>')
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="310" viewBox="0 0 1200 310" role="img" aria-labelledby="t d">
+  <title id="t">A review of Kolmogorov–Arnold networks for medical image analysis</title>
+  <desc id="d">Of {len(favorable)} studies reporting favorable full-model outcomes, {moderate} gave moderate evidence for the KAN component and {weak} gave weak or insufficient evidence.</desc>
   <defs>
-    <linearGradient id="heroBg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B1120"/>
-      <stop offset="52%" stop-color="#13203B"/>
-      <stop offset="100%" stop-color="#0F172A"/>
+    <linearGradient id="sea" x2="1" y2=".36">
+      <stop stop-color="#08182d"/><stop offset=".7" stop-color="#102e4e"/><stop offset="1" stop-color="#11234a"/>
     </linearGradient>
-    <linearGradient id="accentLine" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#38BDF8"/>
-      <stop offset="50%" stop-color="#818CF8"/>
-      <stop offset="100%" stop-color="#34D399"/>
-    </linearGradient>
-    <pattern id="gridPat" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#334155" stroke-width="0.6" stroke-opacity="0.35"/>
-    </pattern>
+    <radialGradient id="light"><stop stop-color="#15adac" stop-opacity=".22"/><stop offset="1" stop-color="#15adac" stop-opacity="0"/></radialGradient>
+    <clipPath id="edge"><rect width="1200" height="310" rx="22"/></clipPath>
+    <pattern id="cells" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M0 24V0H24" fill="none" stroke="#98cef0" stroke-opacity=".09"/></pattern>
   </defs>
-
-  <rect width="1200" height="370" rx="20" fill="url(#heroBg)"/>
-  <rect width="1200" height="370" rx="20" fill="url(#gridPat)"/>
-  <rect x="1" y="1" width="1198" height="368" rx="19" fill="none" stroke="#334155" stroke-width="1.5"/>
-  <rect x="44" y="0" width="320" height="4" rx="2" fill="url(#accentLine)"/>
-
-  <!-- Decorative edge-function curves on right -->
-  <g opacity="0.9">
-    <rect x="812" y="34" width="348" height="192" rx="14" fill="#0F172A" fill-opacity="0.72" stroke="#334155" stroke-width="1"/>
-    <text x="828" y="56" font-family="{FONT_MONO}" font-size="10.5" fill="#94A3B8">Learnable Edge Bases  φ(x) = Σ λᵢ Bᵢ(x)</text>
-    <line x1="824" y1="155" x2="1146" y2="155" stroke="#334155" stroke-width="1" stroke-dasharray="3,3"/>
-    <path d="{curve_path(pts_cheb)}" fill="none" stroke="#818CF8" stroke-width="1.8" stroke-opacity="0.65"/>
-    <path d="{curve_path(pts_spline)}" fill="none" stroke="#38BDF8" stroke-width="2.6"/>
-    <path d="{curve_path(pts_lorentz)}" fill="none" stroke="#34D399" stroke-width="2.4"/>
-    <g font-family="{FONT_SANS}" font-size="10" fill="#CBD5E1">
-      <circle cx="830" cy="210" r="3.8" fill="#38BDF8"/><text x="839" y="214">B-Spline</text>
-      <circle cx="912" cy="210" r="3.8" fill="#34D399"/><text x="921" y="214">Lorentzian (CEST)</text>
-      <circle cx="1044" cy="210" r="3.8" fill="#818CF8"/><text x="1053" y="214">Chebyshev</text>
+  <g clip-path="url(#edge)" font-family="{FONT_SANS}">
+    <rect width="1200" height="310" fill="url(#sea)"/>
+    <ellipse cx="710" cy="25" rx="490" ry="339" fill="url(#light)"/>
+    <path d="M545 0h655v310H545Z" fill="url(#cells)"/>
+    <g fill="none" stroke-width="3.2" stroke-linecap="round">
+      <path d="M45 59C58 59 57 35 67 35S78 59 88 59" stroke="#65eed2"/>
+      <path d="M45 41C58 41 57 65 67 65S78 41 88 41" stroke="#82acff"/>
     </g>
-  </g>
-
-  <!-- Journal & DOI Pill -->
-  <g transform="translate(44, 34)">
-    <rect x="0" y="0" width="438" height="28" rx="14" fill="#1E293B" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
-    <circle cx="16" cy="14" r="4.5" fill="#38BDF8"/>
-    <text x="28" y="18.5" font-family="{FONT_SANS}" font-size="12" font-weight="600" fill="#E0F2FE">Computerized Medical Imaging and Graphics · 136 (2026) 102827</text>
-
-    <rect x="450" y="0" width="290" height="28" rx="14" fill="#1E293B" stroke="#64748B" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="466" y="18.5" font-family="{FONT_MONO}" font-size="11.5" fill="#CBD5E1">DOI: 10.1016/j.compmedimag.2026.102827</text>
-  </g>
-
-  <!-- Main Title -->
-  <text x="44" y="106" font-family="{FONT_SANS}" font-size="29" font-weight="800" fill="#F8FAFC" letter-spacing="-0.4">A Review of Kolmogorov–Arnold Networks</text>
-  <text x="44" y="142" font-family="{FONT_SANS}" font-size="29" font-weight="800" fill="#38BDF8" letter-spacing="-0.4">for Medical Image Analysis</text>
-
-  <!-- Subtitle & Authors -->
-  <text x="44" y="175" font-family="{FONT_SANS}" font-size="13.5" fill="#CBD5E1">Auditable Synthesis of 138 Studies (2024–2026) · Modular Taxonomy · Clinical Translation</text>
-  <text x="44" y="202" font-family="{FONT_SANS}" font-size="13.5" font-weight="500" fill="#94A3B8">Jieyun Bai* · Zhongguo Cai · Rongshun Yang · Karim Lekadir · Shuo Li*</text>
-
-  <!-- Bottom 4 KPI Cards -->
-  <g transform="translate(44, 244)">
-    <!-- Card 1 -->
-    <rect x="0" y="0" width="268" height="94" rx="12" fill="#1E293B" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
-    <text x="16" y="25" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="#38BDF8">AUDITABLE EVIDENCE CORPUS</text>
-    <text x="16" y="55" font-family="{FONT_SANS}" font-size="22" font-weight="800" fill="#F8FAFC">5,108 → {n_total} Studies</text>
-    <text x="16" y="76" font-family="{FONT_SANS}" font-size="10.8" fill="#94A3B8">3,029 screened · {n_tier_a} Tier A + {n_tier_b} Tier B</text>
-
-    <!-- Card 2 -->
-    <rect x="282" y="0" width="268" height="94" rx="12" fill="#1E293B" fill-opacity="0.88" stroke="#334155" stroke-width="1"/>
-    <text x="298" y="25" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="#818CF8">MODULAR TAXONOMY (A–D)</text>
-    <text x="298" y="55" font-family="{FONT_SANS}" font-size="22" font-weight="800" fill="#F8FAFC">4 Integration Roles</text>
-    <text x="298" y="76" font-family="{FONT_SANS}" font-size="10.8" fill="#94A3B8">A: 33 · B: 84 · C (INR): 6 · D (Head): 15</text>
-
-    <!-- Card 3 -->
-    <rect x="564" y="0" width="268" height="94" rx="12" fill="#1E293B" fill-opacity="0.88" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="580" y="25" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="#FBBF24">ATTRIBUTION RIGOR GAP</text>
-    <text x="580" y="55" font-family="{FONT_SANS}" font-size="22" font-weight="800" fill="#F8FAFC">0 / {n_total} Category A</text>
-    <text x="580" y="76" font-family="{FONT_SANS}" font-size="10.8" fill="#94A3B8">Cat. B: {n_mod} · Cat. C: {n_comp} · Cat. D: {n_insuf}</text>
-
-    <!-- Card 4 -->
-    <rect x="846" y="0" width="270" height="94" rx="12" fill="#1E293B" fill-opacity="0.88" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
-    <text x="862" y="25" font-family="{FONT_SANS}" font-size="11" font-weight="700" fill="#34D399">OPEN COMPANION TOOLKIT</text>
-    <text x="862" y="55" font-family="{FONT_SANS}" font-size="22" font-weight="800" fill="#F8FAFC">Tables S1–S4 + Web</text>
-    <text x="862" y="76" font-family="{FONT_SANS}" font-size="10.8" fill="#94A3B8">Explorer · Basis Lab · Checklist</text>
+    <text x="105" y="56" font-weight="700" font-size="18" letter-spacing="2.6" fill="#91eedc">KAN-MedIA · EVIDENCE ATLAS</text>
+    <g font-weight="700" font-size="42" letter-spacing="-1.3">
+      <text x="43" y="129" fill="#f8fbff">Kolmogorov–Arnold networks</text>
+      <text x="43" y="180" fill="#9fdbff">for medical image analysis</text>
+    </g>
+    <text x="45" y="234" font-size="20" font-weight="500" fill="#e0eefe">A review of {len(studies)} studies · Bai, Cai, Yang, Lekadir &amp; Li</text>
+    <text x="45" y="267" font-size="17" fill="#b5cde6">Computerized Medical Imaging and Graphics · 136 (2026) 102827</text>
+    <rect x="756" y="30" width="407" height="250" rx="18" fill="#081d35" fill-opacity=".7" stroke="#336378"/>
+    <text x="793" y="73" font-size="20" font-weight="650" fill="#f4f9ff">{len(favorable)} favorable full-model results</text>
+    <text x="793" y="105" font-size="17" fill="#bccfe6">Evidence for the KAN component</text>
+    {"".join(dots)}
+    <text x="795" y="240" font-size="17" font-weight="650" fill="#78efda">{moderate} moderate</text>
+    <text x="941" y="240" font-size="17" font-weight="650" fill="#afbffc">{weak} weak or insufficient</text>
   </g>
 </svg>
 """
-    return svg
+
 
 
 def build_evidence_landscape(studies: list[dict]) -> str:

@@ -1,63 +1,42 @@
-<div align="center">
+<a href="https://simon-tisa.github.io/KAN-Medical-Imaging-Review/"><img src="assets/figures/hero_banner.svg" width="100%" alt="KAN-MedIA Evidence Atlas · 138 medical imaging studies" /></a>
 
-<img src="assets/figures/hero_banner.svg" alt="A Review of Kolmogorov–Arnold Networks for Medical Image Analysis Banner" width="100%" />
+**[打开证据图谱 ↗](https://simon-tisa.github.io/KAN-Medical-Imaging-Review/)** · [期刊原文](https://doi.org/10.1016/j.compmedimag.2026.102827) · [补充表 S1–S4](data/) · [完整研究目录](docs/CATALOG_138_STUDIES.md) · [English](README.md)
 
-<br />
+## 医学图像分析中的 Kolmogorov–Arnold 网络综述
 
-[![Journal - CMIG 2026](https://img.shields.io/badge/Journal-CMIG%20136%20(2026)%20102827-0284c7?style=for-the-badge)](https://doi.org/10.1016/j.compmedimag.2026.102827)
-[![DOI](https://img.shields.io/badge/DOI-10.1016%2Fj.compmedimag.2026.102827-0f172a?style=for-the-badge)](https://doi.org/10.1016/j.compmedimag.2026.102827)
-[![Live Portal](https://img.shields.io/badge/在线门户-交互式证据图谱与沙盒-10b981?style=for-the-badge)](https://simon-tisa.github.io/KAN-Medical-Imaging-Review/)
-[![Evidence Set](https://img.shields.io/badge/纳入独立研究-138%20篇-0d9488?style=for-the-badge)](docs/CATALOG_138_STUDIES.md)
-[![Audit Ledgers](https://img.shields.io/badge/开源审计台账-Tables%20S1--S4-4f46e5?style=for-the-badge)](data/)
-[![License: MIT](https://img.shields.io/badge/Code%20License-MIT-059669?style=for-the-badge)](LICENSE)
+[A review of Kolmogorov–Arnold networks for medical image analysis](https://doi.org/10.1016/j.compmedimag.2026.102827)<br>
+**Jieyun Bai**<sup>1,&#42;</sup> · **Zhongguo Cai**<sup>1</sup> · Rongshun Yang · Karim Lekadir · Shuo Li<sup>&#42;</sup><br>
+¹ Jieyun Bai 与 Zhongguo Cai 为共同第一作者，贡献相同。&#42; 通讯作者。<br>
+*Computerized Medical Imaging and Graphics* · 136 (2026) 102827 · [DOI](https://doi.org/10.1016/j.compmedimag.2026.102827)
 
-**[English README](README.md)** · **简体中文** · **[打开在线交互式门户 ↗](https://simon-tisa.github.io/KAN-Medical-Imaging-Review/)** · **[138 篇完整研究索引](docs/CATALOG_138_STUDIES.md)** · **[补充数据字典 (S1–S4)](data/README.md)** · **[阅读期刊原文 (DOI)](https://doi.org/10.1016/j.compmedimag.2026.102827)**
+**模型表现更好，KAN 贡献了多少？** 我们整理了 138 项研究。其中 68 项报告整体模型优于对照，但这 68 项中只有 **28 项** 为 KAN 本身的贡献提供了中等强度的证据。另 40 项同时改动了其他模块或缺少合适的对照。全部研究中，没有一项达到最严格的 A 级标准。
 
-</div>
+| 研究问题 | 在网页中探索 |
+| :--- | :--- |
+| 每项研究的证据等级如何确定？ | [筛选 138 项研究，查看分级依据并导出数据](https://simon-tisa.github.io/KAN-Medical-Imaging-Review/#explorer) |
+| KAN 的边函数如何变化？ | [调整五种基函数的参数，与固定激活函数比较](https://simon-tisa.github.io/KAN-Medical-Imaging-Review/#sandbox) |
+| 如何设计一组可比较的实验？ | [检查对照条件，生成 16 项报告清单](https://simon-tisa.github.io/KAN-Medical-Imaging-Review/#advisor) |
 
----
-
-## 项目简介
-
-本仓库是我们发表于医学图像分析权威期刊 ***Computerized Medical Imaging and Graphics* (CMIG, 2026)** 综述论文的官方开源学术门户与可复现证据工具箱：
-
-> **A review of Kolmogorov–Arnold networks for medical image analysis**  
-> （医学图像分析中的 Kolmogorov–Arnold 网络综述）  
-> **Jieyun Bai**\*,<sup>1</sup>, **Zhongguo Cai**<sup>1</sup>, **Rongshun Yang**, **Karim Lekadir**, **Shuo Li**\*  
-> *Computerized Medical Imaging and Graphics*, Volume 136, 2026, 102827  
-> **DOI:** [https://doi.org/10.1016/j.compmedimag.2026.102827](https://doi.org/10.1016/j.compmedimag.2026.102827)
+<details>
+<summary>展开论文图 4 和证据筛选过程</summary>
 
 <div align="center">
   <img src="assets/paper_figures/fig4_review_overview.png" alt="Fig. 4 — 综述五维全景框架图" width="100%" />
   <p><em><strong>论文原图 Fig. 4（研究全景框架）：</strong>从表示理论与架构定位、模块化 KAN 工具箱（A–D）、核心医学影像任务应用，到评估/可解释性/部署规范与未来可检验研究方向（示意缩略图源自公开数据集 MedMNIST/BreastMNIST、BUSI 与 Brain Tumor MRI；源自 Bai et al., CMIG 136 (2026) 102827, © 2026 Elsevier Ltd.，仅作非商业学术导读展示，不包含在代码 MIT 协议内）。</em></p>
 </div>
 
-### 30 秒速览核心结论
+### 证据概览
 
 1. **全链路可审计证据重构（`5,108 → 138`）**：系统检索 Crossref、Europe PMC、arXiv 与 OpenAlex 共 `5,108` 条记录，两轮去重后对 `3,029` 条记录逐一完成题录初筛（[`表 S4`](data/S4_title_abstract_screening_ledger.csv)），追踪评估 `162` 份报告（[`表 S2`](data/S2_report_level_screening_ledger.csv)），最终合并同实验多版本后纳入 **`138` 项独立医学影像研究**（其中 **Tier A 直接影像/体数据/信号输入 `127` 项**，**Tier B 医学影像显式派生定量/图表示 `11` 项**）。
 2. **表面报喜 ≠ KAN 独立贡献（核心发现）**：在 `138` 项研究中，虽有 `68` 项报告全模型优于主对比基线（另有 `30` 项混合/折中、`4` 项无增益/劣于基线、`36` 项不可比），但 **没有任何一项（`0 / 138`）满足最严格的 A 级完整预算匹配析因归因标准**！仅 `48` 项提供了 **B 级中等独立证据**，而 `46` 项同时叠加了注意力、Mamba 状态空间块或多尺度融合等混杂改动（**C 级弱/复合证据**），`44` 项归因证据不足（**D 级**）。
 3. **局部受控模块 > 盲目替换成熟主干**：现有证据表明，KAN 更适合作为**任务条件化的有界功能模块**嵌入成熟的 CNN、Transformer、Mamba 或物理驱动管线中进行受控测试，而非直接全面取代优化成熟的视觉主干网络。
 4. **函数可观察 ≠ 临床可解释**：KAN 的一维可学习边函数提供了**结构级函数透明性（Functional transparency）**，但要上升为**模型可解释性**与**临床可解释性**，仍需严格的数值保真度、跨随机种子稳定性、概率校准及临床医生工作流验证。
 
----
+</details>
 
-## 交互式可视化门户 (`docs/`)
+## 本地预览
 
-仓库内置了一套**纯静态、零外部依赖、支持中英双语与深浅色主题一键切换**的交互式学术门户（位于 [`docs/index.html`](docs/index.html)），推送至 GitHub 后即可通过 **GitHub Pages** 免服务器在线访问：
-
-| 交互模块 | 核心功能亮点 |
-| :--- | :--- |
-| **1. 二维证据矩阵联动看板** | 点击“全模型结果方向 × KAN 独立归因等级”矩阵或“医学任务 × A–D 模块位置”表格中的任意数字，自动联动跳转查看对应文献。 |
-| **2. 138 篇证据库多维浏览器** | 支持按**任务、A–D 嵌入位置、KAN 证据等级（B/C/D）、结果方向、成像模态（MRI/CT/超声/病理/内镜/OCT 等）、年份**组合筛选与全文搜索，弹窗查阅审稿级局限性剖析，并支持**导出 CSV / JSON 子集**。 |
-| **3. KAN 边函数与物理先验沙盒** | 实时绘制并对比 MLP 节点激活与 5 类代表性 KAN 边基函数：**B-Spline**（`U-KAN`）、**Lorentzian 洛伦兹谱线**（`CEST-LKAN`）、**Chebyshev 多项式**（`Cheb-KAN` MRI 去伪影）、**Jacobi 多项式**（`KAN-INR` 4D 配准）与 **Gaussian RBF**（`FastKAN`），内置参数复杂度估算器。 |
-| **4. 实验选型向导 & 自查表导出** | 将论文 **图 8（假设选择象限图）** 与 **第 4.4 节（四部分最低报告规范）** 做成交互式自查工具，实时预估实验可达到的证据等级（Cat. A–D），并**一键复制/下载自带引用的 Markdown 审稿自查表**。 |
-
-```bash
-# 本地零配置直接预览（支持双击打开或本地静态服务）：
-open docs/index.html
-# 或启动本地 HTTP 服务：
-python3 -m http.server 8000 -d docs
-```
+在仓库根目录直接打开 `docs/index.html`，或运行 `python3 -m http.server 8000 -d docs`，然后访问 `http://localhost:8000`。图谱支持中英文、深浅色模式和离线浏览。报告清单记录自查进度，证据分级仍需逐项审查实验方法与结果。
 
 ---
 
@@ -134,7 +113,9 @@ python3 -m http.server 8000 -d docs
 
 ---
 
-## 数据与图表一键构建
+## 重建网页数据与图表
+
+在仓库根目录运行以下命令。Python 3.9 及以上版本可根据表 S1–S4 生成网页数据、文献索引和 SVG 图。论文原图默认复用已提交的 PNG。重新渲染这些原图还需要原始制图压缩包 `LATEX_SOURCE_FLAT.zip`（仓库未附）及 macOS 的 Swift 与 PDFKit，详见[渲染脚本](scripts/render_paper_figures.py)。
 
 ```bash
 python3 scripts/build_all.py

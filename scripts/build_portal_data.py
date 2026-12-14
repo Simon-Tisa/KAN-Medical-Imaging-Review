@@ -26,7 +26,7 @@ MODALITY_RULES = [
     ("Endoscopy", r"endoscop|colonoscop|gastrointestinal|polyp|kvasir"),
     ("Dermoscopy / Skin", r"dermoscop|skin|melanoma|lesion photography"),
     ("X-Ray / Radiography", r"x-ray|radiograph|mammograph|chest radiograph"),
-    ("OCT / Ophthalmic", r"\boct\b|retinal|fundus|ophthalm|anterior visual"),
+    ("OCT / Ophthalmic", r"\bocta?\b|retinal|fundus|ophthalm|anterior visual"),
 ]
 
 TASK_LABELS = {
